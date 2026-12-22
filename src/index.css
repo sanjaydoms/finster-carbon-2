@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-mineral: #F4F3F0;
+    --bg-cool-grey: #E7E6E2;
+    --ink-charcoal: #121316;
+    --ink-graphite: #2A2B2E;
+    --accent-violet: #6B5CE7;
+  }
+
+  html {
+    background-color: var(--bg-mineral);
+    color: var(--ink-charcoal);
+    font-family: 'Plus Jakarta Sans', 'Montserrat', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+}
+
+/* Custom subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #E7E6E2;
+}
+::-webkit-scrollbar-thumb {
+  background: #7A7D85;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6B5CE7;
+}
+
+/* Editorial masking utility */
+.clip-line {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Subtle architectural hairline grid background */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(42, 43, 46, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 43, 46, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(244, 243, 240, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 240, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
