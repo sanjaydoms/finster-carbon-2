@@ -19,7 +19,7 @@ const TEMP_COLOR = new THREE.Color();
 const TARGET_CAM_VEC = new THREE.Vector3();
 
 function SceneDirector() {
-  const { camera, scene } = useThree();
+  const { camera, scene, size } = useThree();
 
   useFrame((_, delta) => {
     // Damp mouse values smoothly
@@ -53,10 +53,20 @@ function SceneDirector() {
         targetZ = scrollState.isMobile ? 5.3 : 4.45;
       }
 
+      // On phones the headline and tagline stack above the tyre (ending ~285px down), so aim the
+      // camera higher to drop the tyre below them, easing back to centre as the hero scrolls away.
+      // The centred tyre's top edge sits at ~24% of screen height; 4.4 = visible world height at z=6.4.
+      let lift = 0;
+      if (scrollState.isMobile) {
+        const dropPx = Math.max(0, 300 - size.height * 0.24);
+        lift = (dropPx / size.height) * 4.4 * (1 - THREE.MathUtils.smoothstep(h, 0, 0.5));
+        targetY += lift;
+      }
+
       camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, 0.08);
       camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.08);
       camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
-      camera.lookAt(camera.position.x, 0, 0);
+      camera.lookAt(camera.position.x, lift, 0);
 
       // Background transitions cleanly from Mineral White hero -> Deep Charcoal material studio across all 5 products
       const darkMix = THREE.MathUtils.smoothstep(h, 0.35, 0.95);
